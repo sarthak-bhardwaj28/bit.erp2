@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>College ERP Prototype</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0; padding: 0;
+    background: #f0f4f8;
+    color: #333;
+  }
+  header {
+    background: #004080;
+    color: white;
+    padding: 1rem;
+    text-align: center;
+  }
+  nav {
+    background: #0066cc;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+  }
+  nav button {
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+  }
+  nav button.active {
+    background: white;
+    color: #0066cc;
+    border-radius: 4px 4px 0 0;
+  }
+  main {
+    max-width: 900px;
+    margin: 1rem auto;
+    background: white;
+    padding: 1rem 2rem 2rem;
+    border-radius: 0 4px 4px 4px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+  form {
+    margin-top: 1rem;
+  }
+  label {
+    display: block;
+    margin-top: 0.8rem;
+    font-weight: bold;
+  }
+  input, select {
+    width: 100%;
+    padding: 0.5rem;
+    margin-top: 0.3rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+  button.submit-btn {
+    margin-top: 1rem;
+    background: #004080;
+    color: white;
+    border: none;
+    padding: 0.7rem 1.2rem;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 1rem;
+  }
+  .receipt {
+    background: #e6f0ff;
+    border: 1px solid #004080;
+    padding: 1rem;
+    margin-top: 1rem;
+    border-radius: 4px;
+    font-family: monospace;
+    white-space: pre-wrap;
+  }
+  .dashboard {
+    margin-top: 1rem;
+  }
+  .dashboard h2 {
+    border-bottom: 2px solid #004080;
+    padding-bottom: 0.3rem;
+  }
+  .dashboard-item {
+    background: #f9fafb;
+    border: 1px solid #ddd;
+    padding: 1rem;
+    margin-top: 1rem;
+    border-radius: 4px;
+  }
+  .role-switch {
+    margin: 1rem auto;
+    max-width: 900px;
+    text-align: right;
+  }
+  .role-switch label {
+    font-weight: normal;
+    margin-left: 0.5rem;
+  }
+  @media (max-width: 600px) {
+    nav {
+      flex-wrap: wrap;
+    }
+    main {
+      padding: 1rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>College ERP Prototype</h1>
+</header>
+
+<nav>
+  <button id="tab-admission" class="active">Admissions</button>
+  <button id="tab-fee">Fee Collection</button>
+  <button id="tab-hostel">Hostel Allocation</button>
+  <button id="tab-exam">Examination Records</button>
+  <button id="tab-dashboard">Dashboard</button>
+</nav>
+
+<div class="role-switch">
+  <input type="radio" id="role-admin" name="role" value="admin" checked />
+  <label for="role-admin">Admin</label>
+  <input type="radio" id="role-staff" name="role" value="staff" />
+  <label for="role-staff">Staff</label>
+</div>
+
+<main>
+  <!-- Admissions Form -->
+  <section id="section-admission">
+    <h2>Student Admission</h2>
+    <form id="form-admission">
+      <label for="adm-name">Full Name</label>
+      <input type="text" id="adm-name" required />
+      
+      <label for="adm-dob">Date of Birth</label>
+      <input type="date" id="adm-dob" required />
+      
+      <label for="adm-course">Course</label>
+      <select id="adm-course" required>
+        <option value="">Select Course</option>
+        <option>Computer Science</option>
+        <option>Mechanical Engineering</option>
+        <option>Business Administration</option>
+        <option>Biotechnology</option>
+      </select>
+      
+      <button type="submit" class="submit-btn">Admit Student</button>
+    </form>
+  </section>
+
+  <!-- Fee Collection Form -->
+  <section id="section-fee" style="display:none;">
+    <h2>Fee Collection</h2>
+    <form id="form-fee">
+      <label for="fee-student">Student ID</label>
+      <input type="text" id="fee-student" placeholder="e.g. STU001" required />
+      
+      <label for="fee-amount">Amount Paid (USD)</label>
+      <input type="number" id="fee-amount" min="0" required />
+      
+      <button type="submit" class="submit-btn">Record Payment</button>
+    </form>
+    <div id="fee-receipt" class="receipt" style="display:none;"></div>
+  </section>
+
+  <!-- Hostel Allocation Form -->
+  <section id="section-hostel" style="display:none;">
+    <h2>Hostel Allocation</h2>
+    <form id="form-hostel">
+      <label for="hostel-student">Student ID</label>
+      <input type="text" id="hostel-student" placeholder="e.g. STU001" required />
+      
+      <label for="hostel-room">Room Number</label>
+      <input type="text" id="hostel-room" placeholder="e.g. A101" required />
+      
+      <button type="submit" class="submit-btn">Allocate Room</button>
+    </form>
+  </section>
+
+  <!-- Examination Records Form -->
+  <section id="section-exam" style="display:none;">
+    <h2>Examination Records</h2>
+    <form id="form-exam">
+      <label for="exam-student">Student ID</label>
+      <input type="text" id="exam-student" placeholder="e.g. STU001" required />
+      
+      <label for="exam-subject">Subject</label>
+      <input type="text" id="exam-subject" placeholder="e.g. Mathematics" required />
+      
+      <label for="exam-score">Score (0-100)</label>
+      <input type="number" id="exam-score" min="0" max="100" required />
+      
+      <button type="submit" class="submit-btn">Record Score</button>
+    </form>
+  </section>
+
+  <!-- Dashboard -->
+  <section id="section-dashboard" style="display:none;">
+    <h2>Institutional Dashboard</h2>
+    <div class="dashboard">
+      <div class="dashboard-item" id="dash-total-students">Total Students: 0</div>
+      <div class="dashboard-item" id="dash-fee-paid">Students Paid Fees: 0</div>
+      <div class="dashboard-item" id="dash-hostel-allocated">Hostel Rooms Allocated: 0</div>
+      <div class="dashboard-item" id="dash-exam-records">Exam Records Entered: 0</div>
+    </div>
+  </section>
+</main>
+
+<script>
+  // Central in-memory database
+  const db = {
+    students: [], // {id, name, dob, course, feePaid, hostelRoom, examRecords: [{subject, score}]}
+    nextId: 1
+  };
+
+  // Role-based access simulation
+  let currentRole = 'admin';
+
+  // Tab navigation
+  const tabs = ['admission', 'fee', 'hostel', 'exam', 'dashboard'];
+  tabs.forEach(tab => {
+    document.getElementById('tab-' + tab).addEventListener('click', () => {
+      setActiveTab(tab);
+    });
+  });
+
+  function setActiveTab(tab) {
+    tabs.forEach(t => {
+      document.getElementById('tab-' + t).classList.toggle('active', t === tab);
+      document.getElementById('section-' + t).style.display = (t === tab) ? 'block' : 'none';
+    });
+    if (tab === 'dashboard') updateDashboard();
+  }
+
+  // Role switch
+  document.querySelectorAll('input[name="role"]').forEach(radio => {
+    radio.addEventListener('change', e => {
+      currentRole = e.target.value;
+      alert(`Role switched to: ${currentRole.toUpperCase()}`);
+      // Could add role-based UI restrictions here
+    });
+  });
+
+  // Admission form submit
+  document.getElementById('form-admission').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = document.getElementById('adm-name').value.trim();
+    const dob = document.getElementById('adm-dob').value;
+    const course = document.getElementById('adm-course').value;
+    if (!name || !dob || !course) return alert('Please fill all fields.');
+
+    const id = 'STU' + String(db.nextId).padStart(3, '0');
+    db.nextId++;
+    db.students.push({
+      id, name, dob, course,
+      feePaid: false,
+      hostelRoom: null,
+      examRecords: []
+    });
+    alert(`Student admitted with ID: ${id}`);
+    e.target.reset();
+  });
+
+  // Fee collection form submit
+  document.getElementById('form-fee').addEventListener('submit', e => {
+    e.preventDefault();
+    const studentId = document.getElementById('fee-student').value.trim().toUpperCase();
+    const amount = parseFloat(document.getElementById('fee-amount').value);
+    if (!studentId || isNaN(amount) || amount <= 0) return alert('Enter valid student ID and amount.');
+
+    const student = db.students.find(s => s.id === studentId);
+    if (!student) return alert('Student ID not found.');
+
+    student.feePaid = true;
+
+    // Simulate receipt generation
+    const receipt = `
+    --- Fee Payment Receipt ---
+    Student ID: ${student.id}
+    Name: ${student.name}
+    Course: ${student.course}
+    Amount Paid: $${amount.toFixed(2)}
+    Date: ${new Date().toLocaleDateString()}
+    ---------------------------
+    Thank you for your payment!
+    `;
+    const receiptDiv = document.getElementById('fee-receipt');
+    receiptDiv.textContent = receipt;
+    receiptDiv.style.display = 'block';
+
+    e.target.reset();
+  });
+
+  // Hostel allocation form submit
+  document.getElementById('form-hostel').addEventListener('submit', e => {
+    e.preventDefault();
+    const studentId = document.getElementById('hostel-student').value.trim().toUpperCase();
+    const room = document.getElementById('hostel-room').value.trim().toUpperCase();
+    if (!studentId || !room) return alert('Enter valid student ID and room number.');
+
+    const student = db.students.find(s => s.id === studentId);
+    if (!student) return alert('Student ID not found.');
+
+    // Check if room already allocated
+    const roomTaken = db.students.some(s => s.hostelRoom === room);
+    if (roomTaken) return alert('Room already allocated.');
+
+    student.hostelRoom = room;
+    alert(`Room ${room} allocated to ${student.name} (${student.id})`);
+    e.target.reset();
+  });
+
+  // Examination records form submit
+  document.getElementById('form-exam').addEventListener('submit', e => {
+    e.preventDefault();
+    const studentId = document.getElementById('exam-student').value.trim().toUpperCase();
+    const subject = document.getElementById('exam-subject').value.trim();
+    const score = parseFloat(document.getElementById('exam-score').value);
+    if (!studentId || !subject || isNaN(score) || score < 0 || score > 100) return alert('Enter valid data.');
+
+    const student = db.students.find(s => s.id === studentId);
+    if (!student) return alert('Student ID not found.');
+
+    student.examRecords.push({ subject, score });
+    alert(`Recorded score ${score} for ${subject} for ${student.name} (${student.id})`);
+    e.target.reset();
+  });
+
+  // Dashboard update
+  function updateDashboard() {
+    const total = db.students.length;
+    const feePaid = db.students.filter(s => s.feePaid).length;
+    const hostelAllocated = db.students.filter(s => s.hostelRoom).length;
+    const examRecords = db.students.reduce((acc, s) => acc + s.examRecords.length, 0);
+
+    document.getElementById('dash-total-students').textContent = `Total Students: ${total}`;
+    document.getElementById('dash-fee-paid').textContent = `Students Paid Fees: ${feePaid}`;
+    document.getElementById('dash-hostel-allocated').textContent = `Hostel Rooms Allocated: ${hostelAllocated}`;
+    document.getElementById('dash-exam-records').textContent = `Exam Records Entered: ${examRecords}`;
+  }
+
+  // Initialize
+  setActiveTab('admission');
+</script>
+
+</body>
+</html>
